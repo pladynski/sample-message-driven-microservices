@@ -58,6 +58,28 @@ graph TB
   PS -.-> MC
 ```
 
+
+## Graftcode (order → account / product)
+
+Same three-process topology as the original demo; the RabbitMQ publish from
+order-service to account-service / product-service is replaced by Graftcode
+WebSocket calls to those processes:
+
+- **account** — own process (`gg` on `ws://localhost:19280/ws`).
+  `AccountFacade` bootstraps the original `AccountConfig`, so `AccountRepository`
+  and its seed data live in that JVM only.
+- **product** — own process (`gg` on `ws://localhost:19290/ws`).
+  `ProductFacade` bootstraps the original `ProductConfig` / `ProductRepository`.
+- **order** — third process. `AccountClient` / `ProductClient` (used by
+  `OrderSender.send`) call those remote nodes (`account.graft.host`,
+  `product.graft.host`). No in-memory account/product store in the order JVM.
+
+```
+mvn -pl account-service,product-service,order-service -am package -DskipTests
+./scripts/start-graft-nodes.sh
+./scripts/smoke-graft-min.sh
+```
+
 ## Technology Stack
 
 - **Java**: 21
