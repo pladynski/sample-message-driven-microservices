@@ -58,6 +58,7 @@ public class SmokeRemote {
 				+ " product pid=" + productPid
 				+ " — AccountClient/ProductClient crossed WS to other processes.");
 		System.out.println("SMOKE TEST PASSED");
+		System.exit(0);
 	}
 
 	private static String env(String key, String fallback) {
