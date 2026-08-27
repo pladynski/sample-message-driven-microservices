@@ -28,3 +28,11 @@ eureka:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
       preferSameZoneEureka: true
+
+account:
+  graft:
+    host: ${ACCOUNT_GRAFT_HOST:ws://localhost:19280/ws}
+
+product:
+  graft:
+    host: ${PRODUCT_GRAFT_HOST:ws://localhost:19290/ws}
